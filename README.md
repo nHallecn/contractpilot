@@ -66,3 +66,9 @@ The new approval gate reconstitutes a model proposal from the exact trusted sour
 `npm run benchmark:approved` exercises this loop in CI with a **mocked model reply and simulated approval**. To try a real provider, run `npm run propose:live > proposal.json`, inspect the proposed code, and then set `CONTRACTPILOT_APPROVE_EXECUTION=yes` plus `CONTRACTPILOT_APPROVED_CANDIDATE_SHA256` before `npm run verify:approved`. Both commands are limited to the checked-in demo example. See [M6 instructions and security limitations](docs/MILESTONE_6.md).
 
 **Not yet implemented:** real-model success benchmark, hardened execution for arbitrary repositories, automated PR creation, or Atlassian Forge/Rovo integration.
+
+## Milestone 7 — Atlassian Forge and Rovo entry point
+
+The `forge/` subproject implements an actual Jira issue-context panel and a read-only Rovo agent action that retrieve Jira issue data through the invoking user's permissions. This establishes a native Atlassian workflow surface without overstating what is complete. Offline normalization unit tests run in GitHub Actions.
+
+**Not yet connected:** GitHub repository mapping, live Forge installation, model-generated patch execution, or publishing verified repair evidence to Jira. The separate Docker evaluator remains the independently checked engine. Read [Forge setup and limits](forge/README.md).
