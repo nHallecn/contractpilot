@@ -1,0 +1,54 @@
+modules:
+  jira:issueContext:
+    - key: contractpilot-issue
+      resource: main
+      resolver:
+        function: issue-resolver
+      render: native
+      title: ContractPilot
+      label: ContractPilot
+      description: Review an API repair request from its Jira issue context
+  rovo:agent:
+    - key: contractpilot-rovo
+      name: ContractPilot
+      description: Retrieves the Jira issue context needed to prepare a traceable API repair workflow
+      prompt: |
+        You help a backend engineer prepare contract-grounded API repairs.
+        First invoke inspect-contract-issue for factual Jira context.
+        Do not claim that any source code was inspected, tests were run,
+        or patches were applied by this agent. It cannot do those tasks yet.
+        Cite the issue key and explicitly distinguish missing details.
+        Never request secrets, merge PRs, or represent an unverified repair as complete.
+      conversationStarters:
+        - Inspect my Jira API issue for contract repair
+      actions:
+        - inspect-contract-issue
+  action:
+    - key: inspect-contract-issue
+      name: Inspect contract issue
+      function: inspect-issue
+      actionVerb: GET
+      description: |
+        Read an accessible Jira issue's summary, status and textual details
+        to prepare a contract-verification workflow. Does not modify issues or repositories.
+      inputs:
+        issueKey:
+          title: Jira issue key
+          type: string
+          required: true
+          description: Key of the Jira issue to inspect, e.g. API-123
+  function:
+    - key: issue-resolver
+      handler: src/resolver.handler
+    - key: inspect-issue
+      handler: src/action.inspectIssue
+resources:
+  - key: main
+    path: src/frontend/index.jsx
+permissions:
+  scopes:
+    - read:jira-work
+app:
+  id: ari:cloud:ecosystem::app/00000000-0000-0000-0000-000000000000
+  runtime:
+    name: nodejs22.x
