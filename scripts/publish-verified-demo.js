@@ -37,10 +37,10 @@ try {
   // Publication must originate from the reviewed main branch rather than unrelated work.
   const baselineCommit = run('git', ['rev-parse', 'main']);
   const original = await readFile(join(root, target), 'utf8');
-  if (run('git', ['show', `main:${target}`]) + '\n' !== original) {
-    // git show trims stdout; compare exact bytes below instead in the main tree.
-    throw Error('CHECKOUT_NOT_MAIN_FIXTURE');
-  }
+  const mainFixture = execFileSync('git', ['show', `main:${target}`], {
+    cwd: root, encoding: 'utf8', timeout: 10000, maxBuffer: 1024 * 1024
+  });
+  if (mainFixture !== original) throw Error('CHECKOUT_NOT_MAIN_FIXTURE');
   const raw = await readFile(join(root, 'proposal.json'), 'utf8');
   if (raw.length > 100000) throw Error('PROPOSAL_TOO_LARGE');
   const staged = JSON.parse(raw);
@@ -72,7 +72,8 @@ try {
   console.log(JSON.stringify({ state: 'PR_OPENED', url, branch,
     candidateSha256: evidence.candidateSha256, verification: 'PASS', merge: 'REQUIRES_HUMAN_REVIEW' }));
 } catch (error) {
-  console.error('PR publishing failed:', String(error?.message || 'Unknown failure').slice(0, 400));
+  // Avoid printing provider credentials, GitHub tokens, or untrusted child-process stderr.
+  console.error('PR publishing failed:', error?.code || 'PUBLISH_FAILED');
   process.exitCode = 1;
 } finally {
   if (worktree) {
