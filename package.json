@@ -9,7 +9,7 @@
   "scripts": {
     "test": "node --test",
     "benchmark": "node scripts/benchmark.js",
-    "check": "npm run test && npm run benchmark && npm run benchmark:http",
+    "check": "npm run test && npm run benchmark && npm run benchmark:http && node --check scripts/publish-verified-demo.js",
     "benchmark:http": "node scripts/http-benchmark.js",
     "benchmark:repair": "node scripts/repair-benchmark.js",
     "propose:live": "node scripts/propose-repair.js",
