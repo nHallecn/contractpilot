@@ -72,3 +72,9 @@ The new approval gate reconstitutes a model proposal from the exact trusted sour
 The `forge/` subproject implements an actual Jira issue-context panel and a read-only Rovo agent action that retrieve Jira issue data through the invoking user's permissions. This establishes a native Atlassian workflow surface without overstating what is complete. Offline normalization unit tests run in GitHub Actions.
 
 **Not yet connected:** GitHub repository mapping, live Forge installation, model-generated patch execution, or publishing verified repair evidence to Jira. The separate Docker evaluator remains the independently checked engine. Read [Forge setup and limits](forge/README.md).
+
+## Milestone 8 — independently verified GitHub PR handoff
+
+After an operator explicitly reviews and approves an exact proposal candidate digest, `npm run publish:demo-pr` can verify the original failure and approved correction in the existing restricted Docker demo worker, then create a **new GitHub feature branch and pull request** containing only the checked-in example payment API change plus a verification evidence JSON file.
+
+This command requires `CONTRACTPILOT_PUBLISH_PR=yes`, `CONTRACTPILOT_APPROVE_EXECUTION=yes`, an approved SHA-256, `proposal.json`, local Docker, GitHub CLI, and authenticated Git/GitHub access. It cannot publish or auto-merge without that explicit operator setup. **CI exercises only unit guards and syntax checks, not GitHub PR creation.** Read [M8 operation and security boundaries](docs/MILESTONE_8.md). The Forge/Rovo to worker action remains unconnected.
